@@ -31,7 +31,7 @@
 </head>
 <body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center p-4">
 
-    {{-- Notifikasi Sukses --}}
+    
     @if(session('success'))
     <script>
         Swal.fire({
@@ -43,7 +43,7 @@
     </script>
     @endif
 
-    {{-- Notifikasi Error Login --}}
+    
     @if($errors->any())
     <script>
         Swal.fire({

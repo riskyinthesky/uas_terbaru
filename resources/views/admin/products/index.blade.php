@@ -22,7 +22,7 @@
 @foreach ($products as $product)
     <div class="bg-white rounded-xl shadow overflow-hidden">
 
-        {{-- GAMBAR --}}
+        
         <img
             src="{{ asset('images/' . ($product->image ?? 'no-image.png')) }}"
             class="w-full h-40 object-cover"

@@ -1,6 +1,6 @@
 <aside class="w-72 bg-maroon-950 text-white flex flex-col shadow-2xl">
 
-    {{-- LOGO --}}
+    
     <div class="px-6 py-7 border-b border-white/10">
         <h1 class="text-2xl font-extrabold uppercase tracking-widest italic">
             Admin <span class="text-red-400">Panel</span>
@@ -12,7 +12,7 @@
         </p>
     </div>
 
-    {{-- MENU --}}
+    
     <nav class="flex-1 px-4 py-6 space-y-1 text-sm font-semibold">
 
         @php
@@ -51,15 +51,15 @@
             <span>Manajemen Admin</span>
         </a>
 
-        <a href="/admin/revenue"
-           class="{{ $menuClass }} {{ request()->is('admin/revenue*') ? $active : $hover }}">
-            <span class="text-lg">💰</span>
-            <span>Pendapatan</span>
-        </a>
+            <a href="{{ route('admin.pendapatan.index') }}"
+                class="{{ $menuClass }} {{ request()->is('admin/pendapatan*') ? $active : $hover }}">
+                <span class="text-lg">💰</span>
+                <span>Pendapatan</span>
+            </a>
 
     </nav>
 
-    {{-- LOGOUT --}}
+    
     <div class="px-6 py-6 border-t border-white/10">
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf

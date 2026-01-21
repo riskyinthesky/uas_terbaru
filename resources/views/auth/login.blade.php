@@ -19,6 +19,13 @@
         @if(session('success'))
             <p class="success">{{ session('success') }}</p>
         @endif
+
+        @if ($errors->any())
+            <p class="success" style="background:#f8d7da;color:#721c24;">
+                {{ $errors->first() }}
+            </p>
+        @endif
+
         <form method="POST" action="/login">
             @csrf
             <input type="email" name="email" placeholder="Email">

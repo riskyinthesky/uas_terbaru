@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // ===== FORM =====
+    
     public function loginForm()
     {
         return view('auth.login');
@@ -20,28 +20,30 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // ===== REGISTER =====
+    
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email|unique:customers,email',
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|unique:customers,email',
             'password' => 'required|min:6',
+            'phone'    => 'required|string|max:20',
+            'address'  => 'required|string|max:255',
         ]);
 
         Customer::create([
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
+            'phone'    => $request->phone,
+            'address'  => $request->address,
         ]);
 
-        Auth::logout();
-
         return redirect('/login')
-            ->with('success', 'Register berhasil, silakan login');
+            ->with('success', 'Register berhasil, silakan login 🙏');
     }
 
-    // ===== LOGIN =====
+    
     public function login(Request $request)
     {
         $request->validate([
@@ -62,17 +64,15 @@ class AuthController extends Controller
         return redirect('/products');
     }
 
-    // ===== LOGOUT =====
-public function logout(Request $request)
-{
-    Auth::logout();
+    
+    public function logout(Request $request)
+    {
+        Auth::logout();
 
-    // hapus session & token biar aman
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    return redirect('/login')
-        ->with('success', 'Berhasil logout');
-}
-
+        return redirect('/login')
+            ->with('success', 'Berhasil logout');
+    }
 }

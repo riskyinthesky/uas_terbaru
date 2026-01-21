@@ -45,9 +45,11 @@
                 <div class="relative bg-gray-100 flex items-center justify-center min-h-[400px] lg:h-full">
                     <div class="absolute inset-0 bg-gradient-to-br from-maroon-950/5 to-transparent"></div>
                     <div class="flex flex-col items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
+                        <img
+                                src="{{ asset('images/' . $product->image) }}"
+                                alt="{{ $product->name }}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            >   
                         <span class="text-gray-400 mt-4 font-medium tracking-widest uppercase text-xs">Premium Product Image</span>
                     </div>
                     <div class="absolute top-6 left-6">

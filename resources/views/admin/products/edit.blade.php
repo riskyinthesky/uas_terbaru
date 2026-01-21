@@ -10,7 +10,7 @@
     @csrf
     @method('PUT')
 
-    {{-- PREVIEW GAMBAR --}}
+    
     <div class="mb-4">
         <img
             src="{{ asset('images/' . ($product->image ?? 'no-image.png')) }}"

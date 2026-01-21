@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <title>Admin Panel</title>
 
-    {{-- Tailwind CDN --}}
+    
     <script src="https://cdn.tailwindcss.com"></script>
 
-    {{-- Custom Theme --}}
+    
     <script>
         tailwind.config = {
             theme: {
@@ -27,10 +27,10 @@
 
 <div class="flex min-h-screen">
 
-    {{-- SIDEBAR --}}
+    
     @include('admin.layouts.sidebar')
 
-    {{-- MAIN CONTENT --}}
+    
     <main class="flex-1 p-8">
         @yield('content')
     </main>

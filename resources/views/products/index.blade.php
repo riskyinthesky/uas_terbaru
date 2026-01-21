@@ -29,85 +29,165 @@
             }
         }
     </script>
+
+    <style>
+        .glass-nav {
+            background: rgba(128, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .hero-pattern {
+            background-color: #800000;
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+    </style>
 </head>
 
 <body class="bg-gray-50 min-h-screen font-sans antialiased text-gray-900">
 
-<main id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+<nav class="glass-nav sticky top-0 z-50 shadow-xl border-b border-maroon-700">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
 
-@if($products->isEmpty())
-    <p class="text-center text-gray-400">Produk belum tersedia</p>
-@else
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
-
-@foreach ($products as $product)
-<div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 border border-gray-100 flex flex-col h-full">
-
-    {{-- IMAGE PRODUCT --}}
-    <div class="relative h-80 overflow-hidden bg-gray-100">
-
-        <img
-            src="{{ $product->image
-                    ? asset('images/' . $product->image)
-                    : asset('images/no-image.png') }}"
-            alt="{{ $product->name }}"
-            loading="lazy"
-            class="w-full h-full object-cover
-                   group-hover:scale-110 transition-transform duration-700"
-        >
-
-        {{-- BADGE --}}
-        <div class="absolute top-6 left-6 flex flex-col gap-2">
-            <span class="bg-maroon-800 text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
-                New Arrival
-            </span>
-
-            @if($product->stock < 5)
-            <span class="bg-orange-500 text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
-                Limited
-            </span>
-            @endif
+        
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                <span class="text-maroon-800 font-black text-xl italic">WP</span>
+            </div>
+            <h1 class="text-xl md:text-2xl font-black text-white italic uppercase">
+                WAYAH PESA <span class="text-red-400">COLLECTION</span>
+            </h1>
         </div>
 
-        {{-- OVERLAY --}}
-        <div class="absolute inset-0 bg-maroon-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        
+        <div class="flex items-center gap-6 relative">
+
+            @auth
+                
+                <div class="relative group">
+
+                    <button class="flex items-center gap-3 bg-white/10 px-4 py-2 rounded-xl text-white font-bold hover:bg-white/20 transition">
+                        <span>Hi, {{ Auth::user()->name }}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    
+                    <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+
+                        <a href="/orders/history"
+                           class="block px-4 py-3 hover:bg-gray-100 font-semibold text-gray-700">
+                            🧾 Pesanan Saya
+                        </a>
+
+                        <form method="POST" action="/logout">
+                            @csrf
+                            <button type="submit"
+                                class="w-full text-left px-4 py-3 hover:bg-red-50 font-semibold text-red-600">
+                                🚪 Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            @else
+                
+                <a href="/login"
+                   class="px-4 py-2 border-2 border-white text-white rounded-xl font-bold hover:bg-white hover:text-maroon-800 transition">
+                    Login
+                </a>
+
+                <a href="/register"
+                   class="px-4 py-2 bg-white text-maroon-800 rounded-xl font-bold hover:bg-gray-100 transition">
+                    Register
+                </a>
+            @endauth
+
+        </div>
+
+    </div>
+</nav>
+
+
+<section class="hero-pattern text-white py-20 px-4 text-center">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+        Tampil Elegan dengan <br>
+        <span class="text-red-300">Nuansa Maroon</span>
+    </h2>
+    <p class="max-w-2xl mx-auto text-maroon-100">
+        Temukan koleksi pakaian premium dengan kualitas terbaik.
+    </p>
+</section>
+
+<main id="koleksi" class="max-w-7xl mx-auto px-4 py-20">
+
+    <div class="mb-12">
+        <h3 class="text-3xl font-black">Koleksi Terbaru Kami</h3>
     </div>
 
-    {{-- CONTENT --}}
-    <div class="p-8 flex flex-col flex-grow">
-        <div class="mb-4">
-            <h2 class="text-xl font-black group-hover:text-maroon-800 transition-colors">
-                {{ $product->name }}
-            </h2>
-            <p class="text-gray-400 text-xs line-clamp-2 mt-3">
-                {{ $product->description }}
-            </p>
+    @if($products->isEmpty())
+        <div class="text-center py-32 bg-white rounded-3xl border-2 border-dashed">
+            <p class="text-gray-400 font-bold uppercase">Koleksi Belum Tersedia</p>
         </div>
+    @else
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+            @foreach ($products as $product)
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl border flex flex-col">
 
-        <div class="flex justify-between text-xs mb-4">
-            <span class="font-bold text-maroon-800">Stok</span>
-            <span class="font-bold text-green-600">{{ $product->stock }} item</span>
+                    
+                    <div class="relative h-80 overflow-hidden bg-gray-100">
+                        @if($product->image)
+                            <img
+                                src="{{ asset('images/' . $product->image) }}"
+                                alt="{{ $product->name }}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            >
+                        @else
+                            <div class="flex items-center justify-center h-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16" />
+                                </svg>
+                            </div>
+                        @endif
+                    </div>
+
+                    
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h2 class="font-black text-lg">{{ $product->name }}</h2>
+
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-2">
+                            {{ $product->description }}
+                        </p>
+
+                        <div class="mt-4 flex justify-between text-sm">
+                            <span class="font-bold text-maroon-800">
+                                Rp {{ number_format($product->price, 0, ',', '.') }}
+                            </span>
+                            <span class="text-gray-500">
+                                Stok: {{ $product->stock }}
+                            </span>
+                        </div>
+
+                        <div class="mt-6 flex gap-2">
+                            <button class="flex-1 bg-maroon-800 text-white py-3 rounded-xl font-bold">
+                                Beli Sekarang
+                            </button>
+                            <a href="{{ route('produk.show', $product->id) }}"
+                               class="px-4 py-3 border-2 border-maroon-800 text-maroon-800 rounded-xl font-bold">
+                                Detail
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            @endforeach
         </div>
-
-        <div class="mt-auto">
-            <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Harga</p>
-            <p class="text-3xl font-black text-maroon-950">
-                Rp {{ number_format($product->price,0,',','.') }}
-            </p>
-
-            <button class="mt-6 w-full bg-maroon-800 hover:bg-maroon-950 text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition">
-                Beli Sekarang
-            </button>
-        </div>
-    </div>
-
-</div>
-@endforeach
-
-</div>
-@endif
+    @endif
 
 </main>
+
+<footer class="bg-maroon-950 text-white py-10 text-center">
+    <p class="text-sm opacity-70">© 2024 Wayah Pesa Collection</p>
+</footer>
 
 </body>
 </html>
